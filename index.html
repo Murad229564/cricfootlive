@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CricFootLive - Live Cricket & Football Scores</title>
+<meta name="description" content="Live cricket and football scores, match updates, news and highlights from around the world.">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- ============================================
+     ADSTERRA POPUNDER CODE এখানে বসাবেন
+     Adsterra Dashboard থেকে Popunder কোড কপি করে
+     নিচের লাইনে paste করুন
+     ============================================ -->
+<!-- ADSTERRA_POPUNDER_CODE_HERE -->
+
+<style>
+  :root {
+    --green: #00c853;
+    --dark: #0a0e1a;
+    --card: #111827;
+    --border: #1e293b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --accent: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f172a 100%);
+    border-bottom: 2px solid var(--green);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,200,83,0.15);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+
+  .logo span { color: var(--green); }
+
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--green); }
+
+  /* ===== LIVE TICKER ===== */
+  .ticker {
+    background: var(--green);
+    color: #000;
+    padding: 6px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: #fff;
+    border-left: 4px solid var(--green);
+    padding-left: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .live-dot {
+    width: 10px; height: 10px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: pulse 1.2s infinite;
+    display: inline-block;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* ===== MATCH CARD ===== */
+  .match-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .match-card:hover {
+    border-color: var(--green);
+    transform: translateY(-2px);
+  }
+
+  .match-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .match-league {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .match-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .status-live { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid #ef4444; }
+  .status-upcoming { background: rgba(245,158,11,0.15); color: var(--accent); border: 1px solid var(--accent); }
+  .status-finished { background: rgba(100,116,139,0.15); color: var(--muted); border: 1px solid var(--muted); }
+
+  .teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .team {
+    flex: 1;
+    text-align: center;
+  }
+
+  .team-flag {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .team-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+  }
+
+  .team-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--green);
+    letter-spacing: 1px;
+  }
+
+  .vs-box {
+    text-align: center;
+    min-width: 60px;
+  }
+
+  .vs-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--muted);
+  }
+
+  .match-time {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .tab-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--green);
+    color: #000;
+    border-color: var(--green);
+  }
+
+  /* ===== AD SLOTS ===== */
+  .ad-slot {
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 20px 0;
+  }
+
+  .ad-slot-banner { height: 90px; }
+  .ad-slot-square { height: 250px; }
+  .ad-slot-native { height: 120px; }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {}
+
+  .widget {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .widget-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: #fff;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .news-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .news-item:last-child { border-bottom: none; }
+
+  .news-item:hover .news-title { color: var(--green); }
+
+  .news-cat {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .news-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 3px 0;
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+
+  .news-time {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ===== TABLE ===== */
+  .standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .standings-table th {
+    text-align: left;
+    padding: 8px 6px;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .standings-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid rgba(30,41,59,0.5);
+    font-weight: 500;
+  }
+
+  .standings-table tr:hover td { background: rgba(0,200,83,0.05); }
+
+  .pos { color: var(--muted); font-size: 12px; }
+  .team-flag-sm { font-size: 16px; }
+  .pts { color: var(--green); font-weight: 700; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060912;
+    border-top: 1px solid var(--border);
+    padding: 30px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 40px;
+  }
+
+  footer a { color: var(--green); text-decoration: none; }
+
+  /* ===== SCORE LIVE WIDGET EMBED ===== */
+  .score-widget-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">Cric<span>Foot</span>Live</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Cricket</a>
+      <a href="#">Football</a>
+      <a href="#">News</a>
+      <a href="#">Standings</a>
+    </nav>
+  </div>
+</header>
+
+<!-- LIVE TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">
+    🏏 IND vs AUS: India 287/4 (48 overs) • ⚽ Man City vs Arsenal: 2-1 (75') • 🏏 PAK vs ENG: Pakistan 156/3 (32 overs) • ⚽ Barcelona vs Real Madrid: 1-1 (HT) • 🏏 BAN vs SA: Bangladesh 198/6 (45 overs) • ⚽ PSG vs Bayern: 0-0 (20') &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- ============================================
+     ADSTERRA NATIVE BANNER (Top) এখানে বসাবেন
+     ============================================ -->
+<div style="max-width:1200px;margin:16px auto;padding:0 20px;">
+  <!-- ADSTERRA_NATIVE_TOP_HERE -->
+  <div class="ad-slot ad-slot-banner">📢 Ad Banner (728x90) — Adsterra Native Code এখানে বসাবেন</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+  <!-- LEFT: MAIN COLUMN -->
+  <main>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('all')">All</button>
+      <button class="tab-btn" onclick="showTab('cricket')">🏏 Cricket</button>
+      <button class="tab-btn" onclick="showTab('football')">⚽ Football</button>
+    </div>
+
+    <!-- LIVE SCORE WIDGET (Scoreaxis ফ্রি widget) -->
+    <div class="score-widget-container">
+      <!-- 
+        ফ্রি Live Score Widget:
+        https://www.scoreaxis.com/ এ যান
+        Widget নিন এবং নিচে paste করুন
+      -->
+      <iframe
+        src="https://www.scoreaxis.com/widget/live-games/8?autoHeight=0&amp;inst=554c3"
+        style="width:100%;height:500px;border:none;"
+        scrolling="yes"
+        allowtransparency="true">
+      </iframe>
+    </div>
+
+    <!-- SECTION: CRICKET LIVE -->
+    <div id="cricket-section">
+      <div class="section-title">
+        <span class="live-dot"></span> Live Cricket
+      </div>
+
+      <div class="match-card">
+        <div class="match-meta">
+          <span class="match-league">🏏 ICC World Cup 2025</span>
+          <span class="match-status status-live">● Live</span>
+        </div>
+        <div class="teams">
+          <div class="team">
+            <span class="team-flag">🇮🇳</span>
+            <div class="team-name">India</div>
+            <div class="team-score">287/4</div>
+            <div style="font-size:12px;color:var(--muted)">48 overs</div>
+          </div>
+          <div class="vs-box">
+            <div class="vs-text">VS</div>
+            <div class="match-time">ODI</div>
+          </div>
+          <div class="team">
+            <span class="team-flag">🇦🇺</span>
+            <div class="team-name">Australia</div>
+            <div class="team-score">-/-</div>
+            <div style="font-size:12px;color:var(--muted)">Yet to bat</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-card">
+        <div class="match-meta">
+          <span class="match-league">🏏 Asia Cup 2025</span>
+          <span class="match-status status-upcoming">⏰ Today 3:00 PM</span>
+        </div>
+        <div class="teams">
+          <div class="team">
+            <span class="team-flag">🇧🇩</span>
+            <div class="team-name">Bangladesh</div>
+            <div class="team-score">-/-</div>
+          </div>
+          <div class="vs-box">
+            <div class="vs-text">VS</div>
+            <div class="match-time">T20</div>
+          </div>
+          <div class="team">
+            <span class="team-flag">🇵🇰</span>
+            <div class="team-name">Pakistan</div>
+            <div class="team-score">-/-</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         ADSTERRA NATIVE AD (Middle) এখানে বসাবেন
+         ============================================ -->
+    <!-- ADSTERRA_NATIVE_MIDDLE_HERE -->
+    <div class="ad-slot ad-slot-native">📢 Adsterra Native Ad — মাঝখানে বসাবেন</div>
+
+    <!-- SECTION: FOOTBALL LIVE -->
+    <div id="football-section">
+      <div class="section-title">
+        <span class="live-dot"></span> Live Football
+      </div>
+
+      <div class="match-card">
+        <div class="match-meta">
+          <span class="match-league">⚽ Premier League</span>
+          <span class="match-status status-live">● Live 75'</span>
+        </div>
+        <div class="teams">
+          <div class="team">
+            <span class="team-flag">🔵</span>
+            <div class="team-name">Man City</div>
+            <div class="team-score">2</div>
+          </div>
+          <div class="vs-box">
+            <div class="vs-text">VS</div>
+            <div class="match-time">75'</div>
+          </div>
+          <div class="team">
+            <span class="team-flag">🔴</span>
+            <div class="team-name">Arsenal</div>
+            <div class="team-score">1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="match-card">
+        <div class="match-meta">
+          <span class="match-league">⚽ La Liga</span>
+          <span class="match-status status-finished">✓ FT</span>
+        </div>
+        <div class="teams">
+          <div class="team">
+            <span class="team-flag">🔵🔴</span>
+            <div class="team-name">Barcelona</div>
+            <div class="team-score">3</div>
+          </div>
+          <div class="vs-box">
+            <div class="vs-text">VS</div>
+            <div class="match-time">FT</div>
+          </div>
+          <div class="team">
+            <span class="team-flag">⚪</span>
+            <div class="team-name">Real Madrid</div>
+            <div class="team-score">2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         ADSTERRA SOCIAL BAR এখানে বসাবেন
+         ============================================ -->
+    <!-- ADSTERRA_SOCIAL_BAR_HERE -->
+
+  </main>
+
+  <!-- RIGHT: SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- AD: Sidebar Square -->
+    <!-- ADSTERRA_SIDEBAR_300x250_HERE -->
+    <div class="ad-slot ad-slot-square">📢 Adsterra 300x250 Ad এখানে বসাবেন</div>
+
+    <!-- LATEST NEWS -->
+    <div class="widget">
+      <div class="widget-title">📰 Latest News</div>
+
+      <div class="news-item">
+        <div class="news-cat">Cricket</div>
+        <div class="news-title">Kohli scores century in World Cup warm-up match</div>
+        <div class="news-time">2 hours ago</div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-cat">Football</div>
+        <div class="news-title">Haaland breaks Premier League goal record</div>
+        <div class="news-time">4 hours ago</div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-cat">Cricket</div>
+        <div class="news-title">Bangladesh qualifies for Champions Trophy 2025</div>
+        <div class="news-time">6 hours ago</div>
+      </div>
+
+      <div class="news-item">
+        <div class="news-cat">Football</div>
+        <div class="news-title">Mbappe scores hat-trick in Champions League</div>
+        <div class="news-time">8 hours ago</div>
+      </div>
+    </div>
+
+    <!-- CRICKET STANDINGS -->
+    <div class="widget">
+      <div class="widget-title">🏏 ICC Rankings</div>
+      <table class="standings-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Team</th>
+            <th>Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="pos">1</td><td>🇮🇳 India</td><td class="pts">125</td></tr>
+          <tr><td class="pos">2</td><td>🇦🇺 Australia</td><td class="pts">118</td></tr>
+          <tr><td class="pos">3</td><td>🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</td><td class="pts">112</td></tr>
+          <tr><td class="pos">4</td><td>🇵🇰 Pakistan</td><td class="pts">108</td></tr>
+          <tr><td class="pos">5</td><td>🇧🇩 Bangladesh</td><td class="pts">95</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- AD: Sidebar Bottom -->
+    <!-- ADSTERRA_SIDEBAR_BOTTOM_HERE -->
+    <div class="ad-slot ad-slot-square">📢 Adsterra 300x250 Ad (নিচে) এখানে বসাবেন</div>
+
+    <!-- FOOTBALL STANDINGS -->
+    <div class="widget">
+      <div class="widget-title">⚽ Premier League</div>
+      <table class="standings-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Club</th>
+            <th>Pts</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="pos">1</td><td>🔴 Liverpool</td><td class="pts">78</td></tr>
+          <tr><td class="pos">2</td><td>🔵 Man City</td><td class="pts">74</td></tr>
+          <tr><td class="pos">3</td><td>🔴 Arsenal</td><td class="pts">71</td></tr>
+          <tr><td class="pos">4</td><td>🔵 Chelsea</td><td class="pts">65</td></tr>
+          <tr><td class="pos">5</td><td>🔴 Man Utd</td><td class="pts">58</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:#fff;margin-bottom:10px;">
+    Cric<span style="color:var(--green)">Foot</span>Live
+  </p>
+  <p>Live Cricket & Football Scores, News and Updates</p>
+  <p style="margin-top:10px;">
+    <a href="#">Privacy Policy</a> &nbsp;|&nbsp;
+    <a href="#">Contact</a> &nbsp;|&nbsp;
+    <a href="#">Disclaimer</a>
+  </p>
+  <p style="margin-top:10px;font-size:12px;">© 2025 CricFootLive. All rights reserved.</p>
+</footer>
+
+<script>
+  function showTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    // Tab logic — real implementation এ cricket/football section show/hide করবে
+  }
+</script>
+
+</body>
+</html>
